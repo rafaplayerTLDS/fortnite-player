@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: fortnite-player-stats
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: FORTNITE_API_KEY
+        sync: false
+      - key: CACHE_SECONDS
+        value: "90"
