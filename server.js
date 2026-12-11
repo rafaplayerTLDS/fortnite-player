@@ -168,6 +168,8 @@ app.get("/fortnite/player", async (req, res) => {
 
     // Etapa 2: consulta as estatisticas agregadas disponíveis para a conta.
     const stats = await apiGet(`/api/v2/stats/${encodeURIComponent(accountId)}`);
+    console.log("JSON STATS FORTNITE:");
+    console.log(JSON.stringify(stats, null, 2));
     const message = makeChatMessage(nickname, stats);
 
     cache.set(cacheKey, { message, createdAt: Date.now() });
